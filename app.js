@@ -12,12 +12,13 @@ function chargerDemandes() {
         })
         .then(data => {
             const plantss = data.plants
-            plantList=data.plants
+            plantList = plantss
             console.log(plantss)
             affichecard(plantss)
             affichrQuantite(plantss)
             affichValeurdustock(plantss)
             affichrreferences(plantss)
+            // recherchcard(plantss)
 
         })
 
@@ -52,7 +53,7 @@ function affichecard(data) {
         const img = document.createElement("img")
         img.src = `${element.image}`
         card.appendChild(img)
-        img.className = " h-48 w-96 object-cover"
+        img.className = "h-48 w-[100%] object-cover"
 
 
 
@@ -61,17 +62,17 @@ function affichecard(data) {
         const Name = document.createElement("h2")
         Name.textContent = element.name
         card.appendChild(Name)
-        Name.className = "font-bold text-[#063B28] text-xl"
+        Name.className = "font-bold text-[#063B28] text-xl px-3"
 
 
         const scientificname = document.createElement("p")
         scientificname.textContent = element.scientificName
         card.appendChild(scientificname)
-        scientificname.className = "text-xs text-gray-500 mb-4"
+        scientificname.className = "text-xs text-gray-500 mb-4 px-3"
 
 
         const CEW = document.createElement("div")
-        CEW.className = "flex items-center justify-between"
+        CEW.className = "flex items-center justify-between px-3"
 
 
         const Category = document.createElement("p")
@@ -89,7 +90,7 @@ function affichecard(data) {
         const Watering = document.createElement("p")
         Watering.textContent = element.watering
         CEW.appendChild(Watering)
-        Watering.className = "text-base font-semibold border-r-2 pr-3 "
+        Watering.className = "text-base font-semibold  pr-3 px-3"
 
 
         card.appendChild(CEW)
@@ -101,28 +102,36 @@ function affichecard(data) {
         const Price = document.createElement("p")
         Price.textContent = element.price + " MAD"
         PQ.appendChild(Price)
-        Price.className = "text-base font-bold text-[#087443] "
+        Price.className = "text-base font-bold text-[#087443] px-3 "
 
 
         const Quantity = document.createElement("p")
+        if (element.quantity <= 5) {
+            Quantity.className = "text-base  bg-red-700 text-white mr-6 border-2 px-2"
+        }
+        else {
+            Quantity.className = "text-base  bg-[#063B28] text-white mr-6 border-2 px-2"
+        }
         Quantity.textContent = element.quantity
         PQ.appendChild(Quantity)
-        Quantity.className = "text-base  bg-[#063B28] text-white mr-6 border-2 px-2"
-
         card.appendChild(PQ)
 
 
         const divbutton = document.createElement("div")
         divbutton.className = "flex gap-3 items-center justify-center"
 
-        const buttonmodifier = document.createElement("div")
+        const buttonmodifier = document.createElement("button")
         buttonmodifier.textContent = "modifier"
         buttonmodifier.className = " bg-green-300 border rounded-xl w-full ml-4 my-4 flex items-center justify-center"
         divbutton.appendChild(buttonmodifier)
 
-        const buttonsupprimer = document.createElement("div")
+        const buttonsupprimer = document.createElement("button")
         buttonsupprimer.textContent = "supprimer"
-        buttonsupprimer.className = " bg-red-300 border rounded-xl w-full mr-4 my-4 flex items-center justify-center"
+        buttonsupprimer.className = " suppr bg-red-300 border rounded-xl w-full mr-4 my-4 flex items-center justify-center"
+
+        buttonsupprimer.dataset.id = element.id
+        buttonsupprimer.addEventListener("click", supprimercard)
+
         divbutton.appendChild(buttonsupprimer)
 
         card.appendChild(divbutton)
@@ -133,15 +142,17 @@ function affichecard(data) {
 
 }
 
-function affichrreferences(plants){
-const reference = document.getElementById("references")
 
-const refe = document.createElement("h3")
 
-const references = plants.length
+function affichrreferences(plants) {
+    const reference = document.getElementById("references")
 
-refe.textContent = references 
-reference.appendChild(refe)
+    const refe = document.createElement("h3")
+
+    const references = plants.length
+
+    refe.textContent = references
+    reference.appendChild(refe)
 }
 
 
@@ -180,17 +191,14 @@ function Validationname(name) {
 
 function ValidationscientificName(scientificName) {
     let Regex = /^[a-z ,.'-]+$/i;
-    if (!Regex.test(scientificName)) throw new Error("name is not valid");
+    if (!Regex.test(scientificName)) throw new Error("scientificName is not valid");
 }
 
 // function ValidaReference(refironce) {
 //     let Regex = /^plt-\d{3}$/;
 //     if (!Regex.test(refironce)) throw new Error("Référence is not valid");
 // }
-// function ValidaCategory(categorie) {
-//     let Regex = ;
-//     if (!Regex.test(categorie)) throw new Error("Référence is not valid");
-// }
+
 
 
 function ValidaPrix(price) {
@@ -207,23 +215,27 @@ function Validation(plant) {
 
     try {
         Validationname(plant.name)
+        console.log("jhgj")
         ValidationscientificName(plant.scientificName)
         // ValidaReference(plant.id)
-        // ValidaCategory(plant.category)
+
         ValidaPrix(plant.price)
         ValidaQuantite(plant.quantity)
-        console.log("v")
+        console.log("vgggggggg")
         return true
     }
-    catch(erreur){
+    catch (erreur) {
         console.error(erreur.message)
         return false
 
     }
 }
+
+
+
+
 const name = document.getElementById("ajouttitre")
 const scientificName = document.getElementById("ajoutScientificName")
-// const reference = document.getElementById("ajoutreference")
 const category = document.getElementById("ajoutcategorie")
 const exposition = document.getElementById("ajoutexposition")
 const wartering = document.getElementById("ajoutwartering")
@@ -235,18 +247,19 @@ const quantity = document.getElementById("ajoutquantite")
 
 
 
-function ajoute(name  ,scientificName, category ,exposition, wartering , price , quantity){
+function ajoute(name, scientificName, category, exposition, wartering, price, quantity) {
+    const id = Date.now()
     let plant = {
-        // id: reference.value,
+        id: id,
         name: name.value,
-        scientificName : scientificName.value,
+        scientificName: scientificName.value,
         category: category.value,
-        exposition : exposition.value,
-        watering : wartering.value,
-        price:price.value,
+        exposition: exposition.value,
+        watering: wartering.value,
+        price: price.value,
         quantity: quantity.value
     }
-    if(Validation(plant)){
+    if (Validation(plant)) {
         console.log(plant)
 
         plantList.push(plant)
@@ -256,15 +269,47 @@ function ajoute(name  ,scientificName, category ,exposition, wartering , price ,
 
 
     }
+
     form.classList.add("hidden")
 
 }
-const creer = document.getElementById("creer")
+
 
 form.addEventListener("submit", (e) => {
     e.preventDefault()
-    ajoute(name  ,scientificName, category ,exposition, wartering , price , quantity)
+
+
+    ajoute(name, scientificName, category, exposition, wartering, price, quantity)
 })
+
+const annuler = document.getElementById("annuler")
+
+annuler.addEventListener("click", () => {
+    name.value = "";
+    scientificName.value = "";
+    price.value = "",
+        quantity.value = ""
+})
+
+
+
+function supprimercard(event) {
+    let id = event.currentTarget.dataset.id
+
+    let index = plantList.findIndex(plant => plant.id == id)
+
+    if (index != -1) {
+        plantList.splice(index, 1)
+        console.log("supprime")
+        affichecard(plantList)
+        // affichrreferences(plantList)
+        // affichrQuantite(plantList)
+        // affichValeurdustock(plantList)
+    }
+
+}
+
+
 
 
 
