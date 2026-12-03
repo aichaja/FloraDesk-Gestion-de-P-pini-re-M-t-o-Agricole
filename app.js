@@ -18,7 +18,10 @@ function chargerDemandes() {
             affichrQuantite(plantss)
             affichValeurdustock(plantss)
             affichrreferences(plantss)
-            // recherchcard(plantss)
+            recherchcard(plantss)
+            filtercatégories(plantss)
+            trier(plantss)
+
 
         })
 
@@ -143,9 +146,9 @@ function affichecard(data) {
 }
 
 
-
+const reference = document.getElementById("references")
 function affichrreferences(plants) {
-    const reference = document.getElementById("references")
+    
 
     const refe = document.createElement("h3")
 
@@ -157,9 +160,9 @@ function affichrreferences(plants) {
 
 
 
-
+const Quantite = document.getElementById("quantite")
 function affichrQuantite(plants) {
-    const Quantite = document.getElementById("quantite")
+    
 
     const quan = document.createElement("h3")
 
@@ -169,9 +172,9 @@ function affichrQuantite(plants) {
     Quantite.appendChild(quan)
 }
 
-
+const valeurdestock = document.getElementById("valeurdustock")
 function affichValeurdustock(plants) {
-    const valeurdestock = document.getElementById("valeurdustock")
+    
 
     const value = document.createElement("h3")
 
@@ -288,7 +291,7 @@ annuler.addEventListener("click", () => {
     name.value = "";
     scientificName.value = "";
     price.value = "",
-        quantity.value = ""
+    quantity.value = ""
 })
 
 
@@ -302,12 +305,87 @@ function supprimercard(event) {
         plantList.splice(index, 1)
         console.log("supprime")
         affichecard(plantList)
-        // affichrreferences(plantList)
-        // affichrQuantite(plantList)
-        // affichValeurdustock(plantList)
+        reference.innerHTML = ""
+        affichrreferences(plantList)
+        Quantite.innerHTML = ""
+        
+        affichrQuantite(plantList)
+        valeurdestock.innerHTML = ""
+        affichValeurdustock(plantList)
     }
 
 }
+
+// function modifiercard(){
+
+// }
+
+function emptystate(){
+    const cards = document.getElementById("cards")
+    cards.className = "border rounded-xl border-2-gray-500"
+    cards.innerHTML = ""
+    const divempty = document.createElement("div")
+    divempty.textContent = "Aucune plante trouvéé !"
+    divempty.className = "font-bold w-full text-center p-8 "
+    cards.appendChild(divempty)
+} 
+
+const rechercher = document.getElementById("rechercherr")
+function recherchcard(plantList){
+    
+
+    rechercher.addEventListener("input", () =>{
+        const recherchplant = plantList.filter(plants => plants.name.toLowerCase().includes(rechercher.value.toLowerCase()))
+        console.log("jfdhkjdf")
+        if(recherchplant.length === 0){
+            emptystate()
+        }
+        else{
+            affichecard(recherchplant)
+        }
+        
+    })
+}
+
+
+const filtrcategori = document.getElementById("feltrecategori")
+function filtercatégories(plantList){
+    filtrcategori.addEventListener("change", () =>{
+        const result  = plantList.filter(plants => plants.category == filtrcategori.value)
+        trier(result)
+        affichecard(result)
+    })
+
+}
+
+const tri = document.getElementById("tri")
+function trier(plantList){
+    tri.addEventListener("change", () => {
+        
+        if( tri.value == "A-Z"){
+            plantList.sort((plant1 , plant2) => plant1.name.localeCompare(plant2.name))
+        }
+        else if( tri.value == "Z-A"){
+            plantList.sort((plant1 , plant2) => plant2.name.localeCompare(plant1.name))
+        }
+        else if( tri.value == "prixcroissant"){
+            plantList.sort((plant1 , plant2) => plant1.price - plant2.price)
+        }
+        else if( tri.value == "prixdécroissant"){
+            plantList.sort((plant1 , plant2) => plant2.price - plant1.price)
+        }
+        else if( tri.value == "quantitécroissant"){
+            plantList.sort((plant1 , plant2) => plant1.quantity - plant2.quantity)
+        }
+        else if( tri.value == "quantitédécroissant"){
+            plantList.sort((plant1 , plant2) => plant2.quantity - plant1.quantity)
+        }
+        affichecard(plantList)
+        
+    })
+}
+ 
+
 
 
 
