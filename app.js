@@ -72,7 +72,7 @@ function ajoute() {
         affichValeurdustock(plantList)
         divform.classList.add("hidden")
     }
-
+        
 }
 
 /////////// Suppression /////////
@@ -331,8 +331,6 @@ const erreurnom = document.getElementById("erreur-titre")
 function Validationname(name) {
     let Regex = /^[a-z ,.'-]+$/i;
     if (!Regex.test(name)) throw new Error("name is not valid");
-
-
 }
 function ValidationscientificName(scientificName) {
     let Regex = /^[a-z ,.'-]+$/i;
@@ -417,7 +415,7 @@ const humidite = document.getElementById("humidite")
 const vent = document.getElementById("vent")
 
 recherchcity.addEventListener("input", () => {
-    namee = recherchcity.value
+    let namee = recherchcity.value
     console.log(namee)
     city.textContent = namee
     fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${namee}&count=1&language=en&format=json`)
@@ -439,7 +437,7 @@ recherchcity.addEventListener("input", () => {
             lan = villList[0].longitude
             console.log(lat)
             console.log(lan)
-            affi(lat , lan)
+            affi(lat, lan)
             // console.log(lat)
 
         })
@@ -447,24 +445,23 @@ recherchcity.addEventListener("input", () => {
 })
 
 
-function affi(lat , lan) {
-     fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lan}&current=temperature_2m,wind_speed_10m,relative_humidity_2m`)
-                .then(response => {
-                    if (response.ok) {
-                        return response.json()
-                    }
-                    else {
-                        throw new Error(`Erreur HTTP ${response.status}`)
-                    }
-                })
-                .then(data => {
-                    dataweather = data.current
-                    console.log(dataweather)
-                    // affi(dataweather)
-                    temperature.textContent = dataweather.temperature_2m + "°C"
-                    humidite.textContent = dataweather.relative_humidity_2m + "%"
-                    vent.textContent = dataweather.wind_speed_10m + "Km/h"
-                })
+function affi(lat, lan) {
+    fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lan}&current=temperature_2m,wind_speed_10m,relative_humidity_2m`)
+        .then(response => {
+            if (response.ok) {
+                return response.json()
+            }
+            else {
+                throw new Error(`Erreur HTTP ${response.status}`)
+            }
+        })
+        .then(data => {
+            dataweather = data.current
+            console.log(data)
+            temperature.textContent = dataweather.temperature_2m + "°C"
+            humidite.textContent = dataweather.relative_humidity_2m + "%"
+            vent.textContent = dataweather.wind_speed_10m + "Km/h"
+        })
 
 }
 
