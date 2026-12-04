@@ -1,5 +1,22 @@
 
 let plantList = []
+let idID = null
+
+const buttonajout = document.getElementById("button-ajout")
+const divform = document.getElementById("divform")
+const form = document.getElementById("form")
+const modiff = document.getElementById("modiff")
+const cards = document.getElementById("cards")
+const reference = document.getElementById("references")
+const Quantite = document.getElementById("quantite")
+const valeurdestock = document.getElementById("valeurdustock")
+const annuler = document.getElementById("annuler")
+const rechercher = document.getElementById("rechercherr")
+const filtrcategori = document.getElementById("feltrecategori")
+const tri = document.getElementById("tri")
+const creer = document.getElementById("creer")
+
+
 function chargerDemandes() {
     fetch('plants.json')
         .then(response => {
@@ -11,93 +28,237 @@ function chargerDemandes() {
             }
         })
         .then(data => {
-            const plantss = data.plants
-            plantList = plantss
-            console.log(plantss)
-            affichecard(plantss)
-            affichrQuantite(plantss)
-            affichValeurdustock(plantss)
-            affichrreferences(plantss)
-            recherchcard(plantss)
-            filtercatégories(plantss)
-            trier(plantss)
-
-
+            plantList = data.plants
+            affichecard(plantList)
+            console.log(plantList)
+            affichrQuantite(plantList)
+            affichValeurdustock(plantList)
+            affichrreferences(plantList)
+            recherchcard(plantList)
+            filtercatégories(plantList)
+            trier(plantList)
         })
-
-
+       
 }
 chargerDemandes()
 
 
+////////// ajoute ////////////////
+function ajoute() {
+    const id = Date.now()
+    let plant = {
+        id: id,
+        name: form.name.value,
+        scientificName: form.scientificName.value,
+        category: form.category.value,
+        exposition: form.exposition.value,
+        watering: form.watering.value,
+        price:  Number(form.price.value),
+        quantity: Number(form.quantity.value)
+    }
+    if (Validation(plant)) {
+        console.log(plant)
+        plantList.push(plant)
+        console.log(plantList)
+        affichecard(plantList)
+        reference.innerHTML = ""
+        affichrreferences(plantList)
+        Quantite.innerHTML = ""
+        affichrQuantite(plantList)
+        valeurdestock.innerHTML = ""
+        affichValeurdustock(plantList)
+        divform.classList.add("hidden")
+    }
+    
+}
 
-const buttonajout = document.getElementById("button-ajout")
-const form = document.getElementById("form")
+/////////// Suppression /////////
+function supprimercard(event) {
+    if(confirm("Tu peus supprimer cette plante ?")){
 
-buttonajout.addEventListener("click", () => {
-    form.classList.toggle("hidden")
+    
+        let id = event.currentTarget.dataset.id
+        let index = plantList.findIndex(plant => plant.id == id)
+        if (index != -1) {
+            plantList.splice(index, 1)
+            affichecard(plantList)
+            reference.innerHTML = ""
+            affichrreferences(plantList)
+            Quantite.innerHTML = ""
+            affichrQuantite(plantList)
+            valeurdestock.innerHTML = ""
+            affichValeurdustock(plantList)
+        }
+    }
 
+}
+
+
+
+
+//////// Modification ////////
+function modifiercard(event) {
+    console.log("aaa")
+    let id = event.currentTarget.dataset.id
+    console.log("gjhfg")
+    let plant = plantList.find(plan => plan.id == id)
+    console.log(plant)
+    if(plant){
+        idID = plant.id
+        form.name.value = plant.name  
+        form.scientificName.value = plant.scientificName
+        form.category.value = plant.category
+        form.exposition.value = plant.exposition
+        form.watering.value = plant.watering
+        form.price.value = plant.price
+        form.quantity.value = plant.quantity
+    }  
+} 
+modiff.addEventListener("click", () => {
+    let plant = plantList.find(plan => plan.id == idID)
+    if(plant){
+        plant.name = form.name.value,
+        plant.scientificName = form.scientificName.value,
+        plant.category = form.category.value,
+        plant.exposition = form.exposition.value,
+        plant.watering = form.watering.value,
+        plant.price =Number(form.price.value),
+        plant.quantity = Number(form.quantity.value)
+        cards.innerHTML = ""
+        affichecard(plantList)
+        idID = null
+        form.reset()
+        modiff.classList.add("hidden")
+        creer.classList.remove("hidden")
+        divform.classList.add("hidden")
+
+    }  
+        
 })
+        
+    
+       
 
 
+/////////// Recherche /////////
+function recherchcard(plantList) {
+    rechercher.addEventListener("input", () => {
+        const recherchplant = plantList.filter(plants => plants.name.toLowerCase().includes(rechercher.value.toLowerCase()))
+        console.log("jfdhkjdf")
+        if (recherchplant.length === 0) {
+            emptystate()
+        }
+        else {
+            affichecard(recherchplant)
+        }
+    })
+}
+///////////////  Filtrage //////////////
+function filtercatégories(plantList) {
+    filtrcategori.addEventListener("change", () => {
+        const result = plantList.filter(plants => plants.category == filtrcategori.value)
+        trier(result)
+        affichecard(result)
+    })
 
+}
+//////////////// tri ////////////////
+function trier(plantList) {
+    tri.addEventListener("change", () => {
+        if (tri.value == "A-Z") {
+            plantList.sort((plant1, plant2) => plant1.name.localeCompare(plant2.name))
+        }
+        else if (tri.value == "Z-A") {
+            plantList.sort((plant1, plant2) => plant2.name.localeCompare(plant1.name))
+        }
+        else if (tri.value == "prixcroissant") {
+            plantList.sort((plant1, plant2) => plant1.price - plant2.price)
+        }
+        else if (tri.value == "prixdécroissant") {
+            plantList.sort((plant1, plant2) => plant2.price - plant1.price)
+        }
+        else if (tri.value == "quantitécroissant") {
+            plantList.sort((plant1, plant2) => plant1.quantity - plant2.quantity)
+        }
+        else if (tri.value == "quantitédécroissant") {
+            plantList.sort((plant1, plant2) => plant2.quantity - plant1.quantity)
+        }
+        affichecard(plantList)
+    })
+}
+///////////////////////
+function emptystate() {
+    
+    cards.className = "border rounded-xl border-2-gray-500"
+    cards.innerHTML = ""
+    const divempty = document.createElement("div")
+    divempty.textContent = "Aucune plante trouvéé !"
+    divempty.className = "font-bold w-full text-center p-8 "
+    cards.appendChild(divempty)
+}
+/////////////   références   //////////////////
+function affichrreferences(plants) {
+    const refe = document.createElement("h3")
+    const references = plants.length
+    refe.textContent = references
+    reference.appendChild(refe)
+}
+/////////////   Quantité    //////////////
+function affichrQuantite(plants) {
+    const quan = document.createElement("h3")
+    const q = plants.reduce((total, plant) => total + plant.quantity, 0)
+    quan.textContent = q
+    Quantite.appendChild(quan)
+}
+///////////  Valeur financière totale de l'inventaire  ///////////
+function affichValeurdustock(plants) {
+    const value = document.createElement("h3")
+    const stocks = plants.reduce((total, plant) => total + plant.quantity * plant.price, 0)
+    value.textContent = stocks + "DH"
+    valeurdestock.appendChild(value)
+
+}
+/////// affichage ////////////
 function affichecard(data) {
-
-    const cards = document.getElementById("cards")
     cards.innerHTML = ""
     data.forEach(element => {
-
         const card = document.createElement("div")
-        card.className = "border border-gray-500 rounded-xl"
-
-
-
+        card.className = "relative border border-gray-500 rounded-xl"
 
         const img = document.createElement("img")
         img.src = `${element.image}`
         card.appendChild(img)
         img.className = "h-48 w-[100%] object-cover"
 
-
-
-
-
         const Name = document.createElement("h2")
         Name.textContent = element.name
         card.appendChild(Name)
         Name.className = "font-bold text-[#063B28] text-xl px-3"
-
 
         const scientificname = document.createElement("p")
         scientificname.textContent = element.scientificName
         card.appendChild(scientificname)
         scientificname.className = "text-xs text-gray-500 mb-4 px-3"
 
-
         const CEW = document.createElement("div")
         CEW.className = "flex items-center justify-between px-3"
-
 
         const Category = document.createElement("p")
         Category.textContent = element.category
         CEW.appendChild(Category)
         Category.className = "text-base font-semibold border-r-2 pr-1 "
 
-
         const Exposition = document.createElement("p")
         Exposition.textContent = element.exposition
         CEW.appendChild(Exposition)
         Exposition.className = "text-base font-semibold border-r-2 pr-1 "
-
 
         const Watering = document.createElement("p")
         Watering.textContent = element.watering
         CEW.appendChild(Watering)
         Watering.className = "text-base font-semibold  pr-3 px-3"
 
-
         card.appendChild(CEW)
-
 
         const PQ = document.createElement("div")
         PQ.className = "flex items-center justify-between"
@@ -107,18 +268,20 @@ function affichecard(data) {
         PQ.appendChild(Price)
         Price.className = "text-base font-bold text-[#087443] px-3 "
 
-
         const Quantity = document.createElement("p")
+        Quantity.textContent = element.quantity
+        PQ.appendChild(Quantity)
         if (element.quantity <= 5) {
             Quantity.className = "text-base  bg-red-700 text-white mr-6 border-2 px-2"
+            const stockcritiq = document.createElement("span")
+            stockcritiq.textContent = "stock critique"
+            stockcritiq.className = " bg-red-600 text-white text-xs font-bold px-2 py-1 "
+            card.appendChild(stockcritiq)
         }
         else {
             Quantity.className = "text-base  bg-[#063B28] text-white mr-6 border-2 px-2"
         }
-        Quantity.textContent = element.quantity
-        PQ.appendChild(Quantity)
         card.appendChild(PQ)
-
 
         const divbutton = document.createElement("div")
         divbutton.className = "flex gap-3 items-center justify-center"
@@ -126,6 +289,16 @@ function affichecard(data) {
         const buttonmodifier = document.createElement("button")
         buttonmodifier.textContent = "modifier"
         buttonmodifier.className = " bg-green-300 border rounded-xl w-full ml-4 my-4 flex items-center justify-center"
+        buttonmodifier.dataset.id = element.id
+
+        buttonmodifier.addEventListener("click" ,(e) => {
+
+            divform.classList.remove("hidden")
+            modiff.classList.remove("hidden")
+            creer.classList.add("hidden")
+            modifiercard(e)
+        })
+       
         divbutton.appendChild(buttonmodifier)
 
         const buttonsupprimer = document.createElement("button")
@@ -134,7 +307,6 @@ function affichecard(data) {
 
         buttonsupprimer.dataset.id = element.id
         buttonsupprimer.addEventListener("click", supprimercard)
-
         divbutton.appendChild(buttonsupprimer)
 
         card.appendChild(divbutton)
@@ -146,82 +318,44 @@ function affichecard(data) {
 }
 
 
-const reference = document.getElementById("references")
-function affichrreferences(plants) {
-    
 
-    const refe = document.createElement("h3")
-
-    const references = plants.length
-
-    refe.textContent = references
-    reference.appendChild(refe)
-}
-
-
-
-const Quantite = document.getElementById("quantite")
-function affichrQuantite(plants) {
-    
-
-    const quan = document.createElement("h3")
-
-    const q = plants.reduce((total, plant) => total + plant.quantity, 0)
-
-    quan.textContent = q
-    Quantite.appendChild(quan)
-}
-
-const valeurdestock = document.getElementById("valeurdustock")
-function affichValeurdustock(plants) {
-    
-
-    const value = document.createElement("h3")
-
-    const stocks = plants.reduce((total, plant) => total + plant.quantity * plant.price, 0)
-
-    value.textContent = stocks + "DH"
-    valeurdestock.appendChild(value)
-
-}
-
-
-// validation
+////////// validation ///////////
 function Validationname(name) {
     let Regex = /^[a-z ,.'-]+$/i;
     if (!Regex.test(name)) throw new Error("name is not valid");
 }
-
 function ValidationscientificName(scientificName) {
     let Regex = /^[a-z ,.'-]+$/i;
     if (!Regex.test(scientificName)) throw new Error("scientificName is not valid");
 }
-
-// function ValidaReference(refironce) {
-//     let Regex = /^plt-\d{3}$/;
-//     if (!Regex.test(refironce)) throw new Error("Référence is not valid");
-// }
-
-
-
+function Validationcategory(category) {
+    if (category) return 
+    throw new Error("category is not valid")
+}
+function Validationexposition(exposition) {
+    if (exposition) return 
+    throw new Error("exposition is not valid")
+}
+function Validationwatering(watering) {
+    if (watering) return 
+    throw new Error("watering is not valid")
+}
 function ValidaPrix(price) {
     let Regex = /^\d+(?:,\d{1,2})?$/
     if (!Regex.test(price)) throw new Error("Prix is not valid")
 }
-
 function ValidaQuantite(quantity) {
     let Regex = /^(0|[1-9]\d*)$/;
     if (!Regex.test(quantity)) throw new Error("Quantité is not valid")
 }
-
 function Validation(plant) {
 
     try {
         Validationname(plant.name)
-        console.log("jhgj")
         ValidationscientificName(plant.scientificName)
-        // ValidaReference(plant.id)
-
+        Validationcategory(plant.category)
+        Validationexposition(plant.exposition)
+        Validationwatering(plant.watering)
         ValidaPrix(plant.price)
         ValidaQuantite(plant.quantity)
         console.log("vgggggggg")
@@ -230,166 +364,29 @@ function Validation(plant) {
     catch (erreur) {
         console.error(erreur.message)
         return false
-
     }
 }
 
-
-
-
-const name = document.getElementById("ajouttitre")
-const scientificName = document.getElementById("ajoutScientificName")
-const category = document.getElementById("ajoutcategorie")
-const exposition = document.getElementById("ajoutexposition")
-const wartering = document.getElementById("ajoutwartering")
-
-const price = document.getElementById("ajoutprix")
-const quantity = document.getElementById("ajoutquantite")
-
-
-
-
-
-function ajoute(name, scientificName, category, exposition, wartering, price, quantity) {
-    const id = Date.now()
-    let plant = {
-        id: id,
-        name: name.value,
-        scientificName: scientificName.value,
-        category: category.value,
-        exposition: exposition.value,
-        watering: wartering.value,
-        price: price.value,
-        quantity: quantity.value
-    }
-    if (Validation(plant)) {
-        console.log(plant)
-
-        plantList.push(plant)
-        console.log(plantList)
-        affichecard(plantList)
-        console.log("hghjcf")
-
-
-    }
-
-    form.classList.add("hidden")
-
-}
-
-
+// evenements
 form.addEventListener("submit", (e) => {
     e.preventDefault()
+    
+    ajoute()
 
-
-    ajoute(name, scientificName, category, exposition, wartering, price, quantity)
+    form.reset()
 })
-
-const annuler = document.getElementById("annuler")
 
 annuler.addEventListener("click", () => {
-    name.value = "";
-    scientificName.value = "";
-    price.value = "",
-    quantity.value = ""
+   form.reset()
+   divform.classList.add("hidden")
 })
 
 
-
-function supprimercard(event) {
-    let id = event.currentTarget.dataset.id
-
-    let index = plantList.findIndex(plant => plant.id == id)
-
-    if (index != -1) {
-        plantList.splice(index, 1)
-        console.log("supprime")
-        affichecard(plantList)
-        reference.innerHTML = ""
-        affichrreferences(plantList)
-        Quantite.innerHTML = ""
-        
-        affichrQuantite(plantList)
-        valeurdestock.innerHTML = ""
-        affichValeurdustock(plantList)
-    }
-
-}
-
-// function modifiercard(){
-
-// }
-
-function emptystate(){
-    const cards = document.getElementById("cards")
-    cards.className = "border rounded-xl border-2-gray-500"
-    cards.innerHTML = ""
-    const divempty = document.createElement("div")
-    divempty.textContent = "Aucune plante trouvéé !"
-    divempty.className = "font-bold w-full text-center p-8 "
-    cards.appendChild(divempty)
-} 
-
-const rechercher = document.getElementById("rechercherr")
-function recherchcard(plantList){
+buttonajout.addEventListener("click", () => {
+    divform.classList.remove("hidden")
+    modiff.classList.add("hidden")
+    creer.classList.remove("hidden")
     
-
-    rechercher.addEventListener("input", () =>{
-        const recherchplant = plantList.filter(plants => plants.name.toLowerCase().includes(rechercher.value.toLowerCase()))
-        console.log("jfdhkjdf")
-        if(recherchplant.length === 0){
-            emptystate()
-        }
-        else{
-            affichecard(recherchplant)
-        }
-        
-    })
-}
-
-
-const filtrcategori = document.getElementById("feltrecategori")
-function filtercatégories(plantList){
-    filtrcategori.addEventListener("change", () =>{
-        const result  = plantList.filter(plants => plants.category == filtrcategori.value)
-        trier(result)
-        affichecard(result)
-    })
-
-}
-
-const tri = document.getElementById("tri")
-function trier(plantList){
-    tri.addEventListener("change", () => {
-        
-        if( tri.value == "A-Z"){
-            plantList.sort((plant1 , plant2) => plant1.name.localeCompare(plant2.name))
-        }
-        else if( tri.value == "Z-A"){
-            plantList.sort((plant1 , plant2) => plant2.name.localeCompare(plant1.name))
-        }
-        else if( tri.value == "prixcroissant"){
-            plantList.sort((plant1 , plant2) => plant1.price - plant2.price)
-        }
-        else if( tri.value == "prixdécroissant"){
-            plantList.sort((plant1 , plant2) => plant2.price - plant1.price)
-        }
-        else if( tri.value == "quantitécroissant"){
-            plantList.sort((plant1 , plant2) => plant1.quantity - plant2.quantity)
-        }
-        else if( tri.value == "quantitédécroissant"){
-            plantList.sort((plant1 , plant2) => plant2.quantity - plant1.quantity)
-        }
-        affichecard(plantList)
-        
-    })
-}
- 
-
-
-
-
-
-
+})
 
 
