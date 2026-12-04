@@ -38,7 +38,10 @@ function chargerDemandes() {
             filtercatégories(plantList)
             trier(plantList)
         })
-       
+        .catch(erreur => {
+            console.error(erreur.message)
+        })
+
 }
 chargerDemandes()
 
@@ -53,7 +56,7 @@ function ajoute() {
         category: form.category.value,
         exposition: form.exposition.value,
         watering: form.watering.value,
-        price:  Number(form.price.value),
+        price: Number(form.price.value),
         quantity: Number(form.quantity.value)
     }
     if (Validation(plant)) {
@@ -69,14 +72,14 @@ function ajoute() {
         affichValeurdustock(plantList)
         divform.classList.add("hidden")
     }
-    
+
 }
 
 /////////// Suppression /////////
 function supprimercard(event) {
-    if(confirm("Tu peus supprimer cette plante ?")){
+    if (confirm("Tu peus supprimer cette plante ?")) {
 
-    
+
         let id = event.currentTarget.dataset.id
         let index = plantList.findIndex(plant => plant.id == id)
         if (index != -1) {
@@ -103,27 +106,27 @@ function modifiercard(event) {
     console.log("gjhfg")
     let plant = plantList.find(plan => plan.id == id)
     console.log(plant)
-    if(plant){
+    if (plant) {
         idID = plant.id
-        form.name.value = plant.name  
+        form.name.value = plant.name
         form.scientificName.value = plant.scientificName
         form.category.value = plant.category
         form.exposition.value = plant.exposition
         form.watering.value = plant.watering
         form.price.value = plant.price
         form.quantity.value = plant.quantity
-    }  
-} 
+    }
+}
 modiff.addEventListener("click", () => {
     let plant = plantList.find(plan => plan.id == idID)
-    if(plant){
+    if (plant) {
         plant.name = form.name.value,
-        plant.scientificName = form.scientificName.value,
-        plant.category = form.category.value,
-        plant.exposition = form.exposition.value,
-        plant.watering = form.watering.value,
-        plant.price =Number(form.price.value),
-        plant.quantity = Number(form.quantity.value)
+            plant.scientificName = form.scientificName.value,
+            plant.category = form.category.value,
+            plant.exposition = form.exposition.value,
+            plant.watering = form.watering.value,
+            plant.price = Number(form.price.value),
+            plant.quantity = Number(form.quantity.value)
         cards.innerHTML = ""
         affichecard(plantList)
         idID = null
@@ -132,25 +135,27 @@ modiff.addEventListener("click", () => {
         creer.classList.remove("hidden")
         divform.classList.add("hidden")
 
-    }  
-        
+    }
+
 })
-        
-    
-       
+
+
+
 
 
 /////////// Recherche /////////
 function recherchcard(plantList) {
     rechercher.addEventListener("input", () => {
-        const recherchplant = plantList.filter(plants => plants.name.toLowerCase().includes(rechercher.value.toLowerCase()))
+        const recherchplantnom = plantList.filter(plants => plants.name.toLowerCase().includes(rechercher.value.toLowerCase()))
         console.log("jfdhkjdf")
-        if (recherchplant.length === 0) {
+        if (recherchplantnom.length === 0) {
             emptystate()
         }
         else {
-            affichecard(recherchplant)
+            affichecard(recherchplantnom)
+            rechercher.reset()
         }
+
     })
 }
 ///////////////  Filtrage //////////////
@@ -188,7 +193,7 @@ function trier(plantList) {
 }
 ///////////////////////
 function emptystate() {
-    
+
     cards.className = "border rounded-xl border-2-gray-500"
     cards.innerHTML = ""
     const divempty = document.createElement("div")
@@ -223,7 +228,7 @@ function affichecard(data) {
     cards.innerHTML = ""
     data.forEach(element => {
         const card = document.createElement("div")
-        card.className = "relative border border-gray-500 rounded-xl"
+        card.className = " border border-gray-500 rounded-xl"
 
         const img = document.createElement("img")
         img.src = `${element.image}`
@@ -281,6 +286,7 @@ function affichecard(data) {
         else {
             Quantity.className = "text-base  bg-[#063B28] text-white mr-6 border-2 px-2"
         }
+
         card.appendChild(PQ)
 
         const divbutton = document.createElement("div")
@@ -291,14 +297,14 @@ function affichecard(data) {
         buttonmodifier.className = " bg-green-300 border rounded-xl w-full ml-4 my-4 flex items-center justify-center"
         buttonmodifier.dataset.id = element.id
 
-        buttonmodifier.addEventListener("click" ,(e) => {
+        buttonmodifier.addEventListener("click", (e) => {
 
             divform.classList.remove("hidden")
             modiff.classList.remove("hidden")
             creer.classList.add("hidden")
             modifiercard(e)
         })
-       
+
         divbutton.appendChild(buttonmodifier)
 
         const buttonsupprimer = document.createElement("button")
@@ -320,24 +326,28 @@ function affichecard(data) {
 
 
 ////////// validation ///////////
+const erreurnom = document.getElementById("erreur-titre")
+
 function Validationname(name) {
     let Regex = /^[a-z ,.'-]+$/i;
     if (!Regex.test(name)) throw new Error("name is not valid");
+
+
 }
 function ValidationscientificName(scientificName) {
     let Regex = /^[a-z ,.'-]+$/i;
     if (!Regex.test(scientificName)) throw new Error("scientificName is not valid");
 }
 function Validationcategory(category) {
-    if (category) return 
+    if (category) return
     throw new Error("category is not valid")
 }
 function Validationexposition(exposition) {
-    if (exposition) return 
+    if (exposition) return
     throw new Error("exposition is not valid")
 }
 function Validationwatering(watering) {
-    if (watering) return 
+    if (watering) return
     throw new Error("watering is not valid")
 }
 function ValidaPrix(price) {
@@ -370,15 +380,15 @@ function Validation(plant) {
 // evenements
 form.addEventListener("submit", (e) => {
     e.preventDefault()
-    
+
     ajoute()
 
     form.reset()
 })
 
 annuler.addEventListener("click", () => {
-   form.reset()
-   divform.classList.add("hidden")
+    form.reset()
+    divform.classList.add("hidden")
 })
 
 
@@ -386,7 +396,79 @@ buttonajout.addEventListener("click", () => {
     divform.classList.remove("hidden")
     modiff.classList.add("hidden")
     creer.classList.remove("hidden")
-    
+
 })
+
+/////////////// MÉTÉO LOCALE ///////////
+
+
+
+
+
+
+
+let villList = []
+let dataweather = []
+
+const recherchcity = document.getElementById("recherch")
+const city = document.getElementById("city")
+const temperature = document.getElementById("temperature")
+const humidite = document.getElementById("humidite")
+const vent = document.getElementById("vent")
+
+recherchcity.addEventListener("input", () => {
+    namee = recherchcity.value
+    console.log(namee)
+    city.textContent = namee
+    fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${namee}&count=1&language=en&format=json`)
+        .then(response => {
+            if (response.ok) {
+                return response.json()
+            }
+            else {
+                throw new Error(`Erreur HTTP ${response.status}`)
+            }
+        })
+        .then(data => {
+            villList = data.results
+            console.log(villList)
+            // console.log(villList[0].latitude)
+            // console.log(villList[0].longitude)
+
+            lat = villList[0].latitude
+            lan = villList[0].longitude
+            console.log(lat)
+            console.log(lan)
+            affi(lat , lan)
+            // console.log(lat)
+
+        })
+
+})
+
+
+function affi(lat , lan) {
+     fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lan}&current=temperature_2m,wind_speed_10m,relative_humidity_2m`)
+                .then(response => {
+                    if (response.ok) {
+                        return response.json()
+                    }
+                    else {
+                        throw new Error(`Erreur HTTP ${response.status}`)
+                    }
+                })
+                .then(data => {
+                    dataweather = data.current
+                    console.log(dataweather)
+                    // affi(dataweather)
+                    temperature.textContent = dataweather.temperature_2m + "°C"
+                    humidite.textContent = dataweather.relative_humidity_2m + "%"
+                    vent.textContent = dataweather.wind_speed_10m + "Km/h"
+                })
+
+}
+
+
+
 
 
