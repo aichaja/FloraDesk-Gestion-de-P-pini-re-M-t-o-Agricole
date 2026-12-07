@@ -83,6 +83,7 @@ function ajoute() {
         valeurdestock.innerHTML = ""
         affichValeurdustock(plantList)
         divform.classList.add("hidden")
+        form.reset()
     }
 
 }
@@ -352,7 +353,7 @@ form.addEventListener("submit", (e) => {
     e.preventDefault()
 
     ajoute()
-    form.reset()
+    
 })
 
 annuler.addEventListener("click", () => {
