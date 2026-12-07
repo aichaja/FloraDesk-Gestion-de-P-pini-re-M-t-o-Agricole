@@ -60,30 +60,33 @@ chargerDemandes()
 
 ////////// ajoute ////////////////
 function ajoute() {
-    const id = Date.now()
-    let plant = {
-        id: id,
-        name: form.name.value,
-        scientificName: form.scientificName.value,
-        category: form.category.value,
-        exposition: form.exposition.value,
-        watering: form.watering.value,
-        price: Number(form.price.value),
-        quantity: Number(form.quantity.value)
-    }
-    if (Validation(plant)) {
-        console.log(plant)
-        plantList.push(plant)
-        console.log(plantList)
-        affichecard(plantList)
-        reference.innerHTML = ""
-        affichrreferences(plantList)
-        Quantite.innerHTML = ""
-        affichrQuantite(plantList)
-        valeurdestock.innerHTML = ""
-        affichValeurdustock(plantList)
-        divform.classList.add("hidden")
-        form.reset()
+    if (confirm("Tu peus ajoute cette plante ?")) {
+
+        const id = Date.now()
+        let plant = {
+            id: id,
+            name: form.name.value,
+            scientificName: form.scientificName.value,
+            category: form.category.value,
+            exposition: form.exposition.value,
+            watering: form.watering.value,
+            price: Number(form.price.value),
+            quantity: Number(form.quantity.value)
+        }
+        if (Validation(plant)) {
+            console.log(plant)
+            plantList.push(plant)
+            console.log(plantList)
+            affichecard(plantList)
+            reference.innerHTML = ""
+            affichrreferences(plantList)
+            Quantite.innerHTML = ""
+            affichrQuantite(plantList)
+            valeurdestock.innerHTML = ""
+            affichValeurdustock(plantList)
+            divform.classList.add("hidden")
+            form.reset()
+        }
     }
 
 }
@@ -425,7 +428,7 @@ recherchcity.addEventListener("input", () => {
             console.log(villList)
             // console.log(villList[0].latitude)
             // console.log(villList[0].longitude)
-            if(!villList){
+            if (!villList) {
                 city.textContent = "Ville introuvable"
             }
             let lat = villList[0].latitude
