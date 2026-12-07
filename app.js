@@ -15,6 +15,18 @@ const rechercher = document.getElementById("rechercherr")
 const filtrcategori = document.getElementById("feltrecategori")
 const tri = document.getElementById("tri")
 const creer = document.getElementById("creer")
+const erreurnom = document.getElementById("erreur-titre")
+const erreurScientificName = document.getElementById("erreur-ScientificName")
+const erreurcategorie = document.getElementById("erreur-categorie")
+const erreurexposition = document.getElementById("erreur-exposition")
+const erreurwatering = document.getElementById("erreur-watering")
+const erreurprix = document.getElementById("erreur-prix")
+const erreurquantite = document.getElementById("erreur-quantite")
+const recherchcity = document.getElementById("recherch")
+const city = document.getElementById("city")
+const temperature = document.getElementById("temperature")
+const humidite = document.getElementById("humidite")
+const vent = document.getElementById("vent")
 
 
 function chargerDemandes() {
@@ -72,7 +84,7 @@ function ajoute() {
         affichValeurdustock(plantList)
         divform.classList.add("hidden")
     }
-        
+
 }
 
 /////////// Suppression /////////
@@ -95,15 +107,9 @@ function supprimercard(event) {
     }
 
 }
-
-
-
-
 //////// Modification ////////
 function modifiercard(event) {
-    console.log("aaa")
     let id = event.currentTarget.dataset.id
-    console.log("gjhfg")
     let plant = plantList.find(plan => plan.id == id)
     console.log(plant)
     if (plant) {
@@ -116,112 +122,6 @@ function modifiercard(event) {
         form.price.value = plant.price
         form.quantity.value = plant.quantity
     }
-}
-modiff.addEventListener("click", () => {
-    let plant = plantList.find(plan => plan.id == idID)
-    if (plant) {
-        plant.name = form.name.value,
-            plant.scientificName = form.scientificName.value,
-            plant.category = form.category.value,
-            plant.exposition = form.exposition.value,
-            plant.watering = form.watering.value,
-            plant.price = Number(form.price.value),
-            plant.quantity = Number(form.quantity.value)
-        cards.innerHTML = ""
-        affichecard(plantList)
-        idID = null
-        form.reset()
-        modiff.classList.add("hidden")
-        creer.classList.remove("hidden")
-        divform.classList.add("hidden")
-
-    }
-
-})
-
-
-
-
-
-/////////// Recherche /////////
-function recherchcard(plantList) {
-    rechercher.addEventListener("input", () => {
-        const recherchplantnom = plantList.filter(plants => plants.name.toLowerCase().includes(rechercher.value.toLowerCase()))
-        console.log("jfdhkjdf")
-        if (recherchplantnom.length === 0) {
-            emptystate()
-        }
-        else {
-            affichecard(recherchplantnom)
-            rechercher.reset()
-        }
-
-    })
-}
-///////////////  Filtrage //////////////
-function filtercatégories(plantList) {
-    filtrcategori.addEventListener("change", () => {
-        const result = plantList.filter(plants => plants.category == filtrcategori.value)
-        trier(result)
-        affichecard(result)
-    })
-
-}
-//////////////// tri ////////////////
-function trier(plantList) {
-    tri.addEventListener("change", () => {
-        if (tri.value == "A-Z") {
-            plantList.sort((plant1, plant2) => plant1.name.localeCompare(plant2.name))
-        }
-        else if (tri.value == "Z-A") {
-            plantList.sort((plant1, plant2) => plant2.name.localeCompare(plant1.name))
-        }
-        else if (tri.value == "prixcroissant") {
-            plantList.sort((plant1, plant2) => plant1.price - plant2.price)
-        }
-        else if (tri.value == "prixdécroissant") {
-            plantList.sort((plant1, plant2) => plant2.price - plant1.price)
-        }
-        else if (tri.value == "quantitécroissant") {
-            plantList.sort((plant1, plant2) => plant1.quantity - plant2.quantity)
-        }
-        else if (tri.value == "quantitédécroissant") {
-            plantList.sort((plant1, plant2) => plant2.quantity - plant1.quantity)
-        }
-        affichecard(plantList)
-    })
-}
-///////////////////////
-function emptystate() {
-
-    cards.className = "border rounded-xl border-2-gray-500"
-    cards.innerHTML = ""
-    const divempty = document.createElement("div")
-    divempty.textContent = "Aucune plante trouvéé !"
-    divempty.className = "font-bold w-full text-center p-8 "
-    cards.appendChild(divempty)
-}
-/////////////   références   //////////////////
-function affichrreferences(plants) {
-    const refe = document.createElement("h3")
-    const references = plants.length
-    refe.textContent = references
-    reference.appendChild(refe)
-}
-/////////////   Quantité    //////////////
-function affichrQuantite(plants) {
-    const quan = document.createElement("h3")
-    const q = plants.reduce((total, plant) => total + plant.quantity, 0)
-    quan.textContent = q
-    Quantite.appendChild(quan)
-}
-///////////  Valeur financière totale de l'inventaire  ///////////
-function affichValeurdustock(plants) {
-    const value = document.createElement("h3")
-    const stocks = plants.reduce((total, plant) => total + plant.quantity * plant.price, 0)
-    value.textContent = stocks + "DH"
-    valeurdestock.appendChild(value)
-
 }
 /////// affichage ////////////
 function affichecard(data) {
@@ -269,7 +169,7 @@ function affichecard(data) {
         PQ.className = "flex items-center justify-between"
 
         const Price = document.createElement("p")
-        Price.textContent = element.price + " MAD"
+        Price.textContent = element.price + " DH"
         PQ.appendChild(Price)
         Price.className = "text-base font-bold text-[#087443] px-3 "
 
@@ -322,19 +222,93 @@ function affichecard(data) {
 
 
 }
+///////////////////////
+function emptystate() {
 
+    cards.className = "grid sm:grid-cols-1 lg:grid-cols-3 gap-2 border rounded-xl border-2-gray-500"
+    cards.innerHTML = ""
+    const divempty = document.createElement("div")
+    divempty.textContent = "Aucune plante trouvéé !"
+    divempty.className = "font-bold w-full text-center p-8"
+    cards.appendChild(divempty)
+}
+/////////////   références   //////////////////
+function affichrreferences(plants) {
+    const refe = document.createElement("h3")
+    const references = plants.length
+    refe.textContent = references
+    reference.appendChild(refe)
+}
+/////////////   Quantité    //////////////
+function affichrQuantite(plants) {
+    const quan = document.createElement("h3")
+    const q = plants.reduce((total, plant) => total + plant.quantity, 0)
+    quan.textContent = q
+    Quantite.appendChild(quan)
+}
+///////////  Valeur financière totale de l'inventaire  ///////////
+function affichValeurdustock(plants) {
+    const value = document.createElement("h3")
+    const stocks = plants.reduce((total, plant) => total + plant.quantity * plant.price, 0)
+    value.textContent = stocks + "DH"
+    valeurdestock.appendChild(value)
 
+}
+/////////// Recherche /////////
+function recherchcard(plantList) {
+    rechercher.addEventListener("input", () => {
+        const recherchplantnom = plantList.filter(plants => plants.name.toLowerCase().includes(rechercher.value.toLowerCase()))
+        console.log(recherchplantnom)
+        if (recherchplantnom.length === 0) {
+            emptystate()
+        }
+        else {
+            affichecard(recherchplantnom)
+        }
 
+    })
+}
+///////////////  Filtrage //////////////
+function filtercatégories(plantList) {
+    filtrcategori.addEventListener("change", () => {
+        const result = plantList.filter(plants => plants.category == filtrcategori.value)
+        trier(result)
+        affichecard(result)
+    })
+
+}
+//////////////// tri ////////////////
+function trier(plantList) {
+    tri.addEventListener("change", () => {
+        if (tri.value == "A-Z") {
+            plantList.sort((plant1, plant2) => plant1.name.localeCompare(plant2.name))
+        }
+        else if (tri.value == "Z-A") {
+            plantList.sort((plant1, plant2) => plant2.name.localeCompare(plant1.name))
+        }
+        else if (tri.value == "prixcroissant") {
+            plantList.sort((plant1, plant2) => plant1.price - plant2.price)
+        }
+        else if (tri.value == "prixdécroissant") {
+            plantList.sort((plant1, plant2) => plant2.price - plant1.price)
+        }
+        else if (tri.value == "quantitécroissant") {
+            plantList.sort((plant1, plant2) => plant1.quantity - plant2.quantity)
+        }
+        else if (tri.value == "quantitédécroissant") {
+            plantList.sort((plant1, plant2) => plant2.quantity - plant1.quantity)
+        }
+        affichecard(plantList)
+    })
+}
 ////////// validation ///////////
-const erreurnom = document.getElementById("erreur-titre")
-
 function Validationname(name) {
     let Regex = /^[a-z ,.'-]+$/i;
-    if (!Regex.test(name)) throw new Error("name is not valid");
+    if (!Regex.test(name)) throw new Error("name is not valid"); 
 }
 function ValidationscientificName(scientificName) {
     let Regex = /^[a-z ,.'-]+$/i;
-    if (!Regex.test(scientificName)) throw new Error("scientificName is not valid");
+    if (!Regex.test(scientificName)) throw new Error("scientificName is not valid");   
 }
 function Validationcategory(category) {
     if (category) return
@@ -357,7 +331,6 @@ function ValidaQuantite(quantity) {
     if (!Regex.test(quantity)) throw new Error("Quantité is not valid")
 }
 function Validation(plant) {
-
     try {
         Validationname(plant.name)
         ValidationscientificName(plant.scientificName)
@@ -366,7 +339,6 @@ function Validation(plant) {
         Validationwatering(plant.watering)
         ValidaPrix(plant.price)
         ValidaQuantite(plant.quantity)
-        console.log("vgggggggg")
         return true
     }
     catch (erreur) {
@@ -380,7 +352,6 @@ form.addEventListener("submit", (e) => {
     e.preventDefault()
 
     ajoute()
-
     form.reset()
 })
 
@@ -389,7 +360,6 @@ annuler.addEventListener("click", () => {
     divform.classList.add("hidden")
 })
 
-
 buttonajout.addEventListener("click", () => {
     divform.classList.remove("hidden")
     modiff.classList.add("hidden")
@@ -397,23 +367,29 @@ buttonajout.addEventListener("click", () => {
 
 })
 
+modiff.addEventListener("click", () => {
+    let plant = plantList.find(plan => plan.id == idID)
+    if (plant) {
+        plant.name = form.name.value,
+            plant.scientificName = form.scientificName.value,
+            plant.category = form.category.value,
+            plant.exposition = form.exposition.value,
+            plant.watering = form.watering.value,
+            plant.price = Number(form.price.value),
+            plant.quantity = Number(form.quantity.value)
+        cards.innerHTML = ""
+        affichecard(plantList)
+        idID = null
+        form.reset()
+        modiff.classList.add("hidden")
+        creer.classList.remove("hidden")
+        divform.classList.add("hidden")
+    }
+})
+
 /////////////// MÉTÉO LOCALE ///////////
-
-
-
-
-
-
-
 let villList = []
 let dataweather = []
-
-const recherchcity = document.getElementById("recherch")
-const city = document.getElementById("city")
-const temperature = document.getElementById("temperature")
-const humidite = document.getElementById("humidite")
-const vent = document.getElementById("vent")
-
 recherchcity.addEventListener("input", () => {
     let namee = recherchcity.value
     console.log(namee)
@@ -432,19 +408,16 @@ recherchcity.addEventListener("input", () => {
             console.log(villList)
             // console.log(villList[0].latitude)
             // console.log(villList[0].longitude)
-
-            lat = villList[0].latitude
-            lan = villList[0].longitude
+            
+            let lat = villList[0].latitude
+            let lan = villList[0].longitude
             console.log(lat)
             console.log(lan)
             affi(lat, lan)
             // console.log(lat)
 
         })
-
 })
-
-
 function affi(lat, lan) {
     fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lan}&current=temperature_2m,wind_speed_10m,relative_humidity_2m`)
         .then(response => {
@@ -462,10 +435,4 @@ function affi(lat, lan) {
             humidite.textContent = dataweather.relative_humidity_2m + "%"
             vent.textContent = dataweather.wind_speed_10m + "Km/h"
         })
-
 }
-
-
-
-
-
