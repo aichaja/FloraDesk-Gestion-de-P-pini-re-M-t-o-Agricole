@@ -425,7 +425,9 @@ recherchcity.addEventListener("input", () => {
             console.log(villList)
             // console.log(villList[0].latitude)
             // console.log(villList[0].longitude)
-
+            if(!villList){
+                city.textContent = "Ville introuvable"
+            }
             let lat = villList[0].latitude
             let lan = villList[0].longitude
             console.log(lat)
