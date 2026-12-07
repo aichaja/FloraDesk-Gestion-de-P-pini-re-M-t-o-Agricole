@@ -305,11 +305,17 @@ function trier(plantList) {
 ////////// validation ///////////
 function Validationname(name) {
     let Regex = /^[a-z ,.'-]+$/i;
-    if (!Regex.test(name)) throw new Error("name is not valid");
+    if (!Regex.test(name)) {
+        erreurnom.textContent = "name is not valid"
+        throw new Error("name is not valid");
+    }
 }
 function ValidationscientificName(scientificName) {
     let Regex = /^[a-z ,.'-]+$/i;
-    if (!Regex.test(scientificName)) throw new Error("scientificName is not valid");
+    if (!Regex.test(scientificName)) {
+        erreurScientificName.textContent = "scientificName is not valid"
+        throw new Error("scientificName is not valid");
+    }
 }
 function Validationcategory(category) {
     if (category) return
@@ -324,12 +330,18 @@ function Validationwatering(watering) {
     throw new Error("watering is not valid")
 }
 function ValidaPrix(price) {
-    let Regex = /^\d+(?:,\d{1,2})?$/
-    if (!Regex.test(price)) throw new Error("Prix is not valid")
+    let Regex = /^\d+(\.\d{1,2})?$/
+    if (!Regex.test(price)) {
+        erreurprix.textContent = "Prix is not valid"
+        throw new Error("Prix is not valid")
+    }
 }
 function ValidaQuantite(quantity) {
     let Regex = /^(0|[1-9]\d*)$/;
-    if (!Regex.test(quantity)) throw new Error("Quantité is not valid")
+    if (!Regex.test(quantity)) {
+        erreurquantite.textContent = "Quantité is not valid"
+        throw new Error("Quantité is not valid")
+    }
 }
 function Validation(plant) {
     try {
