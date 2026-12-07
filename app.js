@@ -305,11 +305,11 @@ function trier(plantList) {
 ////////// validation ///////////
 function Validationname(name) {
     let Regex = /^[a-z ,.'-]+$/i;
-    if (!Regex.test(name)) throw new Error("name is not valid"); 
+    if (!Regex.test(name)) throw new Error("name is not valid");
 }
 function ValidationscientificName(scientificName) {
     let Regex = /^[a-z ,.'-]+$/i;
-    if (!Regex.test(scientificName)) throw new Error("scientificName is not valid");   
+    if (!Regex.test(scientificName)) throw new Error("scientificName is not valid");
 }
 function Validationcategory(category) {
     if (category) return
@@ -353,7 +353,7 @@ form.addEventListener("submit", (e) => {
     e.preventDefault()
 
     ajoute()
-    
+
 })
 
 annuler.addEventListener("click", () => {
@@ -380,6 +380,10 @@ modiff.addEventListener("click", () => {
             plant.quantity = Number(form.quantity.value)
         cards.innerHTML = ""
         affichecard(plantList)
+        Quantite.innerHTML = ""
+        affichrQuantite(plantList)
+        valeurdestock.innerHTML = ""
+        affichValeurdustock(plantList)
         idID = null
         form.reset()
         modiff.classList.add("hidden")
@@ -409,7 +413,7 @@ recherchcity.addEventListener("input", () => {
             console.log(villList)
             // console.log(villList[0].latitude)
             // console.log(villList[0].longitude)
-            
+
             let lat = villList[0].latitude
             let lan = villList[0].longitude
             console.log(lat)
