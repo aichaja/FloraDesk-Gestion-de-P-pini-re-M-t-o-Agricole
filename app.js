@@ -436,6 +436,9 @@ recherchcity.addEventListener("input", () => {
             // console.log(lat)
 
         })
+        .catch(erreur => {
+            console.error(erreur.message)
+        })
 })
 function affi(lat, lan) {
     fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lan}&current=temperature_2m,wind_speed_10m,relative_humidity_2m`)
@@ -453,5 +456,8 @@ function affi(lat, lan) {
             temperature.textContent = dataweather.temperature_2m + "°C"
             humidite.textContent = dataweather.relative_humidity_2m + "%"
             vent.textContent = dataweather.wind_speed_10m + "Km/h"
+        })
+        .catch(erreur => {
+            console.error(erreur.message)
         })
 }
